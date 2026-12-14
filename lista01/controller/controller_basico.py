@@ -4,7 +4,8 @@ class ControllerBasico(BaseController):
     def __init__(self,app):
         self.rotas = [
             ('/','paginainicial',self.pagina_inicial),
-            ('/cadastropagina','cadastropagina',self.pagina_cadastro)
+            ('/cadastropagina','cadastropagina',self.pagina_cadastro),
+            ('/cadastroestudante','cadastroestudante',self.pagina_cadastro_estudante)
         ]
         super().__init__(app)
     
@@ -13,3 +14,6 @@ class ControllerBasico(BaseController):
 
     def pagina_cadastro(self):
         return render_template("cadastro_produto.html")
+    
+    def pagina_cadastro_estudante(self):
+        return render_template("cadastro_estudante.html")
